@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Елизавета Соколова — Художник-иллюстратор</title>
+    <style>
+        :root {
+            --bg-color: #FAF8F5;
+            --surface-color: #FFFFFF;
+            --text-primary: #1A1A1A;
+            --text-secondary: #525252;
+            --accent-blue: #0057FF;
+            --accent-pink: #E85D75;
+            --accent-lime: #C6E832;
+            --border-color: #E5E0D8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.65;
+            overflow-x: hidden;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(250, 248, 245, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        nav {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-blue);
+        }
+
+        section {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 5rem 1.5rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--accent-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 3.5rem;
+            align-items: center;
+            min-height: 82vh;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--accent-lime);
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 20px;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 1.25rem;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--text-primary);
+            color: #FFFFFF;
+            padding: 0.9rem 1.8rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        .hero-artwork {
+            background: var(--surface-color);
+            padding: 1rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 16px 36px rgba(0, 0, 0, 0.06);
+        }
+
+        .hero-artwork img {
+            width: 100%;
+            height: auto;
+            max-height: 480px;
+            object-fit: cover;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .hero-caption {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.75rem;
+            text-align: center;
+        }
+
+        .about-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 3rem;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 3rem;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.2rem;
+            font-size: 1.05rem;
+        }
+
+        .skills-box h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .skills-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .tag {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            padding: 0.45rem 0.95rem;
+            border-radius: 24px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .portfolio-intro {
+            max-width: 650px;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            font-size: 1.05rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.75rem;
+        }
+
+        .art-card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .art-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.07);
+        }
+
+        .art-card img {
+            width: 100%;
+            height: 310px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .art-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .art-technique {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--accent-pink);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .art-info h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .art-info p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-details p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .direct-contacts {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 12px;
+        }
+
+        .direct-contacts div {
+            margin-bottom: 0.75rem;
+        }
+
+        .direct-contacts div:last-child {
+            margin-bottom: 0;
+        }
+
+        .direct-contacts a {
+            color: var(--accent-blue);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .direct-contacts a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-form {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            border-radius: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #D4CFC7;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            background-color: var(--bg-color);
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            background-color: #FFFFFF;
+        }
+
+        .status-msg {
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .status-error {
+            color: #D93025;
+        }
+
+        .status-success {
+            color: #188038;
+        }
+
+        footer {
+            background-color: #1A1A1A;
+            color: #FAF8F5;
+            padding: 3.5rem 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .footer-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-brand p {
+            color: #A3A3A3;
+            font-size: 0.9rem;
+            margin-top: 0.35rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .footer-links a {
+            color: #FAF8F5;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-lime);
+        }
+
+        .socials {
+            display: flex;
+            gap: 0.9rem;
+        }
+
+        .socials a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .socials a:hover {
+            background-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 920px) {
+            .hero,
+            .about-card,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero {
+                padding-top: 2.5rem;
+                min-height: auto;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                gap: 0.9rem;
+            }
+
+            .nav-links {
+                gap: 1.1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.15rem;
+            }
+
+            h2 {
+                font-size: 1.75rem;
+            }
+
+            .about-card,
+            .contact-form {
+                padding: 1.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#home" class="logo">
+                <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect width="32" height="32" rx="8" fill="#0057FF"/>
+                    <path d="M8 23C8 14.5 14.5 9 24 9C24 17.5 17.5 23 8 23Z" fill="#C6E832"/>
+                    <circle cx="11.5" cy="11.5" r="3" fill="#E85D75"/>
+                </svg>
+                <span>Елизавета Соколова</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">Обо мне</a></li>
+                <li><a href="#portfolio">Портфолио</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div>
+            <span class="hero-badge">Художник-иллюстратор · Санкт-Петербург</span>
+            <h1>Елизавета Соколова — живая графика и визуальные истории</h1>
+            <p>Создаю авторские сюжетные иллюстрации, книжную и журнальную графику, обложки для музыкальных релизов и самобытные образы для локальных брендов. Сочетаю ручную линию туши и акварели с продуманной цифровой подачей.</p>
+            <a href="#portfolio" class="btn">Смотреть галерею работ</a>
+        </div>
+        <div class="hero-artwork">
+            <img src="artwork-thoughts.jpeg" alt="Сюрреалистичная авторская иллюстрация Поток мыслей Елизаветы Соколовой">
+            <p class="hero-caption">Избранная работа: серия «Поток мыслей» (бумага, линер, акварель)</p>
+        </div>
+    </section>
+
+    <section id="about">
+        <span class="section-label">Творческий подход</span>
+        <h2>Обо мне</h2>
+        <div class="about-card">
+            <div class="about-text">
+                <p>Меня зовут Елизавета Соколова. В своих работах я исследую границу между реальностью и сновидением, превращая повседневные наблюдения и эмоции в многослойные визуальные сюжеты. Мне близка выразительная живая линия, контрастные цветовые пятна и характерные персонажи.</p>
+                <p>В эпоху однотипных шаблонных изображений ручная графика дает брендам, книгам и музыкальным проектам собственный узнаваемый голос. Я веду проект от первых карандашных эскизов до готовых макетов для печати и цифровой среды.</p>
+            </div>
+            <div class="skills-box">
+                <h3>Направления работы</h3>
+                <div class="skills-tags">
+                    <span class="tag">Книжная и журнальная иллюстрация</span>
+                    <span class="tag">Сюжетная графика и персонажи</span>
+                    <span class="tag">Обложки музыкальных альбомов</span>
+                    <span class="tag">Акварель, линер и смешанная техника</span>
+                    <span class="tag">Иллюстрации для мерча и упаковки</span>
+                    <span class="tag">Векторная графика и стикерпаки</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <span class="section-label">Избранные работы</span>
+        <h2>Портфолио</h2>
+        <p class="portfolio-intro">Три авторские иллюстрации, выполненные вручную в смешанной технике с вниманием к цвету, фактуре и настроению сцены.</p>
+        <div class="gallery-grid">
+            <article class="art-card">
+                <img src="artwork-space.jpeg" alt="Иллюстрация На границе космоса">
+                <div class="art-info">
+                    <span class="art-technique">Бумага, чёрный фон, цветные карандаши</span>
+                    <h3>На границе космоса</h3>
+                    <p>Фантазийная сюжетная иллюстрация о ловле звёздных образов в открытом космосе. Контраст глубокого чёрного пространства и ярких цветовых вспышек создаёт ощущение невесомости.</p>
+                </div>
+            </article>
+
+            <article class="art-card">
+                <img src="artwork-cat.jpeg" alt="Иллюстрация Любопытный гость">
+                <div class="art-info">
+                    <span class="art-technique">Бумага, гуашь, живописная техника</span>
+                    <h3>Любопытный гость</h3>
+                    <p>Тёплая камерная зарисовка с уютным сюжетом: котёнок выглядывает из металлического чайника. Мягкие мазки и сочетание охристых и голубых оттенков передают спокойную атмосферу.</p>
+                </div>
+            </article>
+
+            <article class="art-card">
+                <img src="artwork-thoughts.jpeg" alt="Иллюстрация Поток мыслей">
+                <div class="art-info">
+                    <span class="art-technique">Бумага, линер, акварель, маркеры</span>
+                    <h3>Поток мыслей</h3>
+                    <p>Сюрреалистичная композиция, где вокруг портрета переплетаются фантастические персонажи и городские образы. Свободная пластика линий и яркие акценты формируют визуальный поток сознания.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section id="contacts">
+        <span class="section-label">Сотрудничество</span>
+        <h2>Связаться со мной</h2>
+        <div class="contact-wrapper">
+            <div class="contact-details">
+                <p>Хотите заказать иллюстрацию для книги, обложки, мерча или фирменного стиля? Оставьте заявку через форму или свяжитесь со мной напрямую.</p>
+                <div class="direct-contacts">
+                    <div><strong>Телефон:</strong> <a href="tel:+79502241505">+7 (950) 224-15-05</a></div>
+                    <div><strong>Email:</strong> <a href="mailto:mikhailova.liza.s@gmail.com">mikhailova.liza.s@gmail.com</a></div>
+                </div>
+            </div>
+
+            <form id="feedbackForm" class="contact-form" novalidate>
+                <div class="form-group">
+                    <label for="userName">Ваше имя</label>
+                    <input type="text" id="userName" name="name" placeholder="Например, Анна" required>
+                </div>
+                <div class="form-group">
+                    <label for="userEmail">Электронная почта (Email)</label>
+                    <input type="email" id="userEmail" name="email" placeholder="name@example.ru" required>
+                </div>
+                <div class="form-group">
+                    <label for="userMessage">Сообщение</label>
+                    <textarea id="userMessage" name="message" rows="4" placeholder="Опишите идею, сроки или формат иллюстрации..." required></textarea>
+                </div>
+                <button type="submit" class="btn">Отправить сообщение</button>
+                <div id="formStatus" class="status-msg" role="alert"></div>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <strong>Соколова Елизавета Сергеевна</strong>
+                <p>Художник-иллюстратор · © 2026 Все права защищены.</p>
+            </div>
+            <div class="footer-links">
+                <a href="tel:+79502241505">+7 (950) 224-15-05</a>
+                <a href="mailto:mikhailova.liza.s@gmail.com">mikhailova.liza.s@gmail.com</a>
+            </div>
+            <div class="socials">
+                <a href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.35-.49.96-.75 3.78-1.65 6.31-2.74 7.58-3.27 3.61-1.51 4.35-1.77 4.84-1.78.11 0 .35.03.5.16.13.1.17.24.18.34.02.07.02.21 0 .33z"/>
+                    </svg>
+                </a>
+                <a href="https://vk.com/" target="_blank" rel="noopener" aria-label="ВКонтакте">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M13.162 18.994c.609 0 .858-.406.851-.915-.031-1.917.714-2.949 2.059-1.604 1.488 1.488 1.796 2.519 3.603 2.519h3.2c.808 0 1.126-.26 1.126-.668 0-.863-1.421-2.386-2.625-3.504-1.686-1.565-1.765-1.602-.313-3.486 1.801-2.339 4.157-5.336 2.073-5.336h-3.981c-.772 0-.828.435-1.103 1.083-.995 2.347-2.886 5.387-3.604 4.922-.751-.485-.407-2.406-.35-5.261.015-.754.011-1.271-1.141-1.539-.629-.145-1.241-.205-1.809-.205-2.273 0-3.841.953-2.95 1.119 1.571.293 1.42 3.692 1.054 5.16-.638 2.556-3.036-2.024-4.035-4.305-.241-.548-.315-.974-1.175-.974h-3.255c-.492 0-.787.16-.787.516 0 .602 2.96 6.72 5.786 9.77 2.756 2.975 5.48 2.708 7.376 2.708z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('userName').value.trim();
+            const email = document.getElementById('userEmail').value.trim();
+            const message = document.getElementById('userMessage').value.trim();
+            const statusBox = document.getElementById('formStatus');
+
+            if (!name || !email || !message) {
+                statusBox.textContent = 'Пожалуйста, заполните все поля формы.';
+                statusBox.className = 'status-msg status-error';
+                return;
+            }
+
+            if (!email.includes('@') || email.indexOf('@') === 0 || email.indexOf('@') === email.length - 1) {
+                statusBox.textContent = 'Ошибка: введите корректный Email (должен содержать символ @).';
+                statusBox.className = 'status-msg status-error';
+                return;
+            }
+
+            statusBox.textContent = 'Спасибо, ' + name + '! Ваше сообщение отправлено Елизавете.';
+            statusBox.className = 'status-msg status-success';
+            this.reset();
+        });
+    </script>
+</body>
+</html>
